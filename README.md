@@ -297,7 +297,8 @@ LinkRacadabra/
 - **Zero Telemetry & Local Vault:** Links, trusted whitelist settings, and wallpapers remain solely inside your browser profile (`chrome.storage.local` + `IndexedDB`). LinkRacadabra has no remote analytics server or developer backend.
 - **Respects Bot Protections & Paywalls:** HTTP `401`, `403`, and `429` responses are treated cleanly as `restricted`; LinkRacadabra never attempts to solve CAPTCHAs or bypass logins/paywalls.
 - **Heuristic Matching Disclaimer:** A verified migration (`>= 80/100`) reflects automated HTTP, archive, and public-API correlation signals, while unverified, last-known, and dead links stay locked in UI. Always review external destination URLs shown in the Leave Warning prompt before continuing.
-- **License:** Distributed under the [MIT License](LICENSE). Users and operators are responsible for complying with applicable laws and third-party website rate limits/Terms of Service.
+- **License & No Warranty:** Distributed under the [MIT License](LICENSE) **"AS IS"**, without warranty of any kind, express or implied. Users and operators are responsible for complying with applicable laws and third-party website rate limits/Terms of Service.
+- **Independent Project & Non-Affiliation:** LinkRacadabra is an independent, open-source project and is not affiliated with, endorsed by, or sponsored by any third-party browser vendor, archive service, search provider, or other software product or trademark. All third-party names, services, and trademarks belong to their respective owners.
 
 ---
 
