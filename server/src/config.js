@@ -15,10 +15,10 @@ function loadConfigFile() {
     process.env.LR_CONFIG_FILE,
     resolve(moduleDir, '../.env'),
     resolve(moduleDir, '../../.env'),
-    join(home, 'Library', 'Application Support', 'LinkResurrector', '.env'),
-    join(home, '.config', 'linkresurrector', '.env'),
-    join(home, '.local', 'share', 'linkresurrector', '.env'),
-    process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, 'LinkResurrector', '.env') : null,
+    join(home, 'Library', 'Application Support', 'LinkRacadabra', '.env'),
+    join(home, '.config', 'linkracadabra', '.env'),
+    join(home, '.local', 'share', 'linkracadabra', '.env'),
+    process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, 'LinkRacadabra', '.env') : null,
   ].filter(Boolean);
 
   const envFile = candidates.find((path) => existsSync(path));

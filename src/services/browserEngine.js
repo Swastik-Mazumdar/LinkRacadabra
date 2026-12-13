@@ -1,7 +1,7 @@
 /**
  * Standalone In-Extension Recovery Engine (Zero-Installer Runtime).
  *
- * Allows LinkResurrector to run full 3-step and 4-step AI resurrection
+ * Allows LinkRacadabra to run full 3-step and 4-step AI resurrection
  * directly inside the packed Chrome MV3 extension without requiring
  * the user to install a native host or OS daemon in the terminal.
  *

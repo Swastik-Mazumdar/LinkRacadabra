@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 echo ============================================================
-echo    LinkResurrector - Auto-Setup (Native Host & Daemon)
+echo    LinkRacadabra - Auto-Setup (Native Host & Daemon)
 echo ============================================================
 echo.
 

@@ -4,7 +4,7 @@ import Sidebar, { NAV_ITEMS } from './Sidebar.jsx';
 import Logo from '../components/Logo.jsx';
 import LinksView from './LinksView.jsx';
 import AboutView from './AboutView.jsx';
-import ResurrectorView from './ResurrectorView.jsx';
+import RacadabraView from './RacadabraView.jsx';
 import SettingsView from './SettingsView.jsx';
 import Toast from '../components/Toast.jsx';
 import Icon from '../components/Icon.jsx';
@@ -50,8 +50,8 @@ const VIEW_META = {
     title: 'Settings',
     subtitle: 'Appearance, trusted exit whitelist, and local engine status',
   },
-  resurrector: {
-    title: 'Resurrector',
+  racadabra: {
+    title: 'Racadabra',
     subtitle: 'Trace and verify the live destination for any broken or moved URL',
   },
 };
@@ -207,7 +207,7 @@ export default function DashboardApp() {
 
   const meta = VIEW_META[view] || VIEW_META.overview;
   const isAbout = view === 'about';
-  const isResurrector = view === 'resurrector';
+  const isRacadabra = view === 'racadabra';
   const isSettings = view === 'settings';
   const hasWallpaper = wallpaper.kind !== 'none' && Boolean(wallpaper.mediaUrl || wallpaper.snapshotDataUrl);
 
@@ -294,7 +294,7 @@ export default function DashboardApp() {
               )}
             </div>
 
-            {!isAbout && !isResurrector && !isSettings && (
+            {!isAbout && !isRacadabra && !isSettings && (
               <div className="flex items-center gap-4">
                 <span
                   title="Background vault check cadence"
@@ -343,8 +343,8 @@ export default function DashboardApp() {
                   onSettingsChange={refreshAppearance}
                   onVaultChange={setLinks}
                 />
-              ) : isResurrector ? (
-                <ResurrectorView
+              ) : isRacadabra ? (
+                <RacadabraView
                   onSaved={setLinks}
                   onOpenExternal={handleOpenExternal}
                 />
@@ -361,7 +361,7 @@ export default function DashboardApp() {
                   emptyBody={
                     view === 'dead'
                       ? 'Dead or unverified 404 entries appear here when detected.'
-                      : 'Save bookmarks from the extension popup or investigate any URL in Resurrector.'
+                      : 'Save bookmarks from the extension popup or investigate any URL in Racadabra.'
                   }
                 />
               )}

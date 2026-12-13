@@ -1,5 +1,5 @@
 /**
- * LinkResurrector data layer. Vault records stay in chrome.storage.local;
+ * LinkRacadabra data layer. Vault records stay in chrome.storage.local;
  * recovery work runs through the local URL recovery API.
  *
  *   getLinks()             -> Promise<Link[]>

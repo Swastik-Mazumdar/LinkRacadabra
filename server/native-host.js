@@ -18,12 +18,12 @@ function getPrivateRuntimeDir() {
   const home = homedir();
   const base =
     process.platform === 'darwin'
-      ? join(home, 'Library', 'Application Support', 'LinkResurrector')
+      ? join(home, 'Library', 'Application Support', 'LinkRacadabra')
       : process.platform === 'win32'
-        ? join(process.env.LOCALAPPDATA || home, 'LinkResurrector')
+        ? join(process.env.LOCALAPPDATA || home, 'LinkRacadabra')
         : process.env.XDG_RUNTIME_DIR
-          ? join(process.env.XDG_RUNTIME_DIR, 'linkresurrector')
-          : join(home, '.local', 'share', 'linkresurrector');
+          ? join(process.env.XDG_RUNTIME_DIR, 'linkracadabra')
+          : join(home, '.local', 'share', 'linkracadabra');
   try {
     mkdirSync(base, { recursive: true, mode: 0o700 });
     return base;
@@ -37,14 +37,14 @@ function getPrivateRuntimeDir() {
 const uid = typeof process.getuid === 'function' ? process.getuid() : 'user';
 const privateDir = getPrivateRuntimeDir();
 const lockPath = process.env.LR_LOCK_PATH
-  ?? (privateDir ? join(privateDir, `linkresurrector-${uid}.lock`) : null);
+  ?? (privateDir ? join(privateDir, `linkracadabra-${uid}.lock`) : null);
 
 /**
  * Content-free diagnostics: timestamps, PIDs and event kinds only — never
  * URLs or recovered data. Chrome discards the helper's stderr, so this
  * append-only log is the only way to see whether/why the process died.
  */
-const diagPath = privateDir ? join(privateDir, `linkresurrector-helper-diag-${uid}.log`) : null;
+const diagPath = privateDir ? join(privateDir, `linkracadabra-helper-diag-${uid}.log`) : null;
 const daemonTokenPath = privateDir ? join(privateDir, 'daemon-session.token') : null;
 
 function readDaemonToken() {
@@ -141,7 +141,7 @@ async function handle(message) {
     try {
       releaseLock = await acquireRecoveryLock();
       if (!releaseLock) {
-        send({ requestId, type: 'error', error: { code: 'RATE_LIMITED', message: 'Another LinkResurrector recovery is already running for this computer user.' } });
+        send({ requestId, type: 'error', error: { code: 'RATE_LIMITED', message: 'Another LinkRacadabra recovery is already running for this computer user.' } });
         return;
       }
       const result = await engine.recover(url, {

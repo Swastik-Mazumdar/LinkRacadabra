@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ LinkResurrector
+# ⚡ LinkRacadabra
 
 **Autonomous bookmark preservation, migration recovery, and safe-navigation vault for Chrome and Brave.**  
 Traces dead websites across HTTP redirects, historical archives, and public developer/reference APIs — independently verifying live successors, locking permanently dead links, and guarding external browser navigation.
@@ -10,7 +10,7 @@ Traces dead websites across HTTP redirects, historical archives, and public deve
 [![Chrome Extension](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?style=flat-square&logo=googlechrome&logoColor=white)](public/manifest.json)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](server/)
 [![Test Suite](https://img.shields.io/badge/Tests-151%20%2F%20151%20Passing-brightgreen?style=flat-square&logo=checkmarx)](test/)
-[![Release Package](https://img.shields.io/badge/Release-v1.3.0%20ZIP-2563EB?style=flat-square&logo=zip)](LinkResurrector-v1.3.0.zip)
+[![Release Package](https://img.shields.io/badge/Release-v1.3.0%20ZIP-2563EB?style=flat-square&logo=zip)](LinkRacadabra-v1.3.0.zip)
 
 </div>
 
@@ -33,9 +33,9 @@ Traces dead websites across HTTP redirects, historical archives, and public deve
 
 ## 1. What's New in v1.3.0
 
-- **Glass UI Interface, Expanded Vault Integrity & Delete Confirmation (`GlassSurface.jsx`, `LinksView.jsx`, `ResurrectorView.jsx`, `DeleteConfirmModal.jsx`):**
+- **Glass UI Interface, Expanded Vault Integrity & Delete Confirmation (`GlassSurface.jsx`, `LinksView.jsx`, `RacadabraView.jsx`, `DeleteConfirmModal.jsx`):**
   - Hardware-composited Glass UI surfaces with a collapsible sidebar, expanded full-viewport **Vault Integrity** statistics modal, and a delete confirmation modal for saved links.
-  - Redesigned **Resurrector** view with a full-height perimeter border loading screen that transitions smoothly into large-format **Exists**, **Migrated**, or **Shut down** results.
+  - Redesigned **Racadabra** view with a full-height perimeter border loading screen that transitions smoothly into large-format **Exists**, **Migrated**, or **Shut down** results.
 - **Throttled & Low-Heat "Check All Now" Sweep (`linkService.js`, `browserEngine.js`, `DashboardApp.jsx`):**
   - Batched sweep (`concurrency = 2`, `200ms` pause between batches) with a single-flight lock and batched `chrome.storage` / UI updates.
   - `lightweightProbeUrl` uses `HEAD` first with `AbortSignal.timeout(6000)` and falls back to an aborted-body `GET` on `403`/`405`/`503`, while preserving full multi-hop redirect & resurrection verification for migrated or unreachable links.
@@ -63,12 +63,12 @@ Traces dead websites across HTTP redirects, historical archives, and public deve
 ### Earlier in v1.2.0
 
 - **Leave-Extension Warning Modal (`src/components/LeaveWarningModal.jsx`):**
-  Every clickable external link across the Popup, Saved Links table, Overview, and Resurrector intercepts navigation through a confirmation dialog (`"You are about to leave the extension and go to a website"`) showing the sanitized full destination URL before opening in a new tab with `noopener,noreferrer`.
+  Every clickable external link across the Popup, Saved Links table, Overview, and Racadabra intercepts navigation through a confirmation dialog (`"You are about to leave the extension and go to a website"`) showing the sanitized full destination URL before opening in a new tab with `noopener,noreferrer`.
 - **Settings Trusted Whitelist (`src/dashboard/SettingsView.jsx`, `src/services/linkService.js`):**
   A dedicated **Trusted Whitelist** section populated from your non-dead **saved links list**. Toggling a saved link (or its verified successor destination) ON allows direct navigation without the leave-extension warning; deleted or newly dead links are automatically pruned from the whitelist.
-- **Locked Dead, Last-Known & Unverified Links (`LinkTable.jsx`, `PopupApp.jsx`, `ResurrectorView.jsx`):**
+- **Locked Dead, Last-Known & Unverified Links (`LinkTable.jsx`, `PopupApp.jsx`, `RacadabraView.jsx`):**
   Any URL classified as permanently dead (`dead`), a last-known shutdown address (`isLastKnownUrl`), or an unverified candidate is strictly locked: no clickable `<a>` tag, `cursor-not-allowed`, `select-none`, disabled dragging (`draggable={false}`), and blocked `onCopy` / `onCut` / `onContextMenu` handlers with a lock icon.
-- **Simplified Result-Only Resurrector View (`src/dashboard/ResurrectorView.jsx`):**
+- **Simplified Result-Only Racadabra View (`src/dashboard/RacadabraView.jsx`):**
   Removed the migration chain, historical Wayback fallback card, candidate verification dump, evidence log, and warnings drawer below the result card — showing only the 3-step live progress bar and final verified/locked result.
 - **Redesigned Warm Editorial UI & Smooth Motion (`tailwind.config.js`, `global.css`, `Sidebar.jsx`, `Logo.jsx`):**
   Replaced dark obsidian + neon glow shadows with a grounded **Graphite Charcoal & Terracotta Copper** dark palette and **Warm Alabaster & Ink** light palette, subtle hairline card borders, `tabular-nums`, and studio cubic-bezier ease-out animations (`[0.22, 1, 0.36, 1]`) with `prefers-reduced-motion` support.
@@ -82,7 +82,7 @@ Traces dead websites across HTTP redirects, historical archives, and public deve
 ## 2. How the Engine Works (Complete End-to-End Pipeline)
 
 All link checks and recovery jobs run locally through the 3-tier dispatcher in [`src/services/backend.js`](src/services/backend.js):
-1. **Chrome Native Messaging** (`com.linkresurrector.native`) when an up-to-date `1.3.0` host is installed.
+1. **Chrome Native Messaging** (`com.linkracadabra.native`) when an up-to-date `1.3.0` host is installed.
 2. **Local Node.js Daemon** (`http://127.0.0.1:8787`) when running via `npm run setup`.
 3. **Built-in Extension Engine** ([`src/services/browserEngine.js`](src/services/browserEngine.js)), which bundles the shared core (`server/src/core/*`, `server/src/providers/*`, `server/src/util/*`) directly inside Chrome MV3 so the extension works immediately with zero setup.
 
@@ -117,7 +117,7 @@ Input URL (normalized, public HTTP/HTTPS, no credentials)
 
 #### Stage 1 — Live Check & Hop-by-Hop MV3 Redirect Tracing
 - **Safe Fetching:** Uses `redirect: 'manual'`, `cache: 'no-store'`, `credentials: 'omit'`, `referrerPolicy: 'no-referrer'`, **10s** abort timeout, and **512 KB** streamed body truncation (so oversized modern HTML pages are sampled safely instead of crashing with `BODY_TOO_LARGE`).
-- **Solving Chrome's Opaque `redirect: 'manual'` Limitation:** In Chromium MV3 extensions, `fetch(..., { redirect: 'manual' })` returns an opaque response (`status: 0`, hidden `Location`) rather than exposing the redirect target. To keep full SSRF safety while tracing cross-domain migrations (e.g., permanent HTTP `301`/`308` domain changes across any public website), [`src/background.js`](src/background.js) attaches a non-blocking `chrome.webRequest.onHeadersReceived` observer strictly scoped to LinkResurrector's own requests. `browserEngine.js` asks `background.js` (`LR_GET_REDIRECT`) for each hop's `Location` header, checks it against the private-IP/SSRF blocklist *before* making the next request, and records the exact hop chain up to 5 hops.
+- **Solving Chrome's Opaque `redirect: 'manual'` Limitation:** In Chromium MV3 extensions, `fetch(..., { redirect: 'manual' })` returns an opaque response (`status: 0`, hidden `Location`) rather than exposing the redirect target. To keep full SSRF safety while tracing cross-domain migrations (e.g., permanent HTTP `301`/`308` domain changes across any public website), [`src/background.js`](src/background.js) attaches a non-blocking `chrome.webRequest.onHeadersReceived` observer strictly scoped to LinkRacadabra's own requests. `browserEngine.js` asks `background.js` (`LR_GET_REDIRECT`) for each hop's `Location` header, checks it against the private-IP/SSRF blocklist *before* making the next request, and records the exact hop chain up to 5 hops.
 - **HTML & Page Classification (`server/src/core/healthChecker.js`, `server/src/util/html.js`):**
   Detects not only HTTP `404`/`410`/`5xx` and DNS failures, but also **HTTP `200` soft-404s** (`"domain expired"`, `"page no longer available"`, `"account suspended"`), **parked/for-sale domain landers**, generic **redirect shells** (`"Redirecting..."`), and attribute-order-independent `<meta http-equiv="refresh">` or JS redirects (`window.location`, `location.replace`, `document.location.assign`).
 - **Generic Website Support + Ad/Seizure Filtering:**
@@ -142,7 +142,7 @@ Input URL (normalized, public HTTP/HTTPS, no credentials)
 |---|---|---|---|
 | **Runtime & Setup** | Required installing local Node daemon + pinning Chrome Extension ID in manifest manually | Added built-in Vite-bundled MV3 browser engine (`browserEngine.js`), signed **CRX3** (`Cr24` v3) + pinned ID, and host version checks | Unified `1.2.1` runtime handshake (`backend.js`, `native-host.js`, `routes.js`, `browserEngine.js`), pinned CORS, private IPC dir |
 | **HTTP `30x` Redirects** | Used standard Node `fetch`; browser `redirect: 'manual'` failed on Chrome `opaqueredirect` (`status: 0`) | Added scoped MV3 `webRequest.onHeadersReceived` hop-by-hop capture + cache-bypassed `no-store` manual fetch + separate `isAdOrSeizureHost` | Hardened initiator ownership checks (`initiatorMatchesSelf`) and header CRLF/length clamping in `background.js` |
-| **HTML & Archive Recovery** | Basic title scraping & rigid `<meta refresh>` regex; single-failure could abort Wayback | Added streamed HTML body truncation, `og:title` fallback, JS redirect extraction, CDX `301\|302` captures, 15s Wayback timeout, and apex fallbacks | Retained clean historical capture + simplified Resurrector view to show verified result / locked status directly |
+| **HTML & Archive Recovery** | Basic title scraping & rigid `<meta refresh>` regex; single-failure could abort Wayback | Added streamed HTML body truncation, `og:title` fallback, JS redirect extraction, CDX `301\|302` captures, 15s Wayback timeout, and apex fallbacks | Retained clean historical capture + simplified Racadabra view to show verified result / locked status directly |
 | **Discovery Providers** | Wayback + unreliable Reddit JSON scraping; sequential candidate loop | Removed Reddit search completely; added **HN Algolia, DDG IA, GitHub, Wikipedia, `crt.sh`** in parallel + root-domain ranking + depth-4 multi-hop chaining | Full transparency in docs; public-hostname favicon checks (`SiteIcon.jsx`) |
 | **Navigation & Dead-Link UX** | Links opened directly via `<a target="_blank">`; dead `lastKnownUrl` could be selected/copied | Made dead titles & `lastKnownUrl` unclickable | Added **Leave-Extension Warning Modal** on every exit + **Settings Whitelist from Saved Links**; locked all dead/last-known/unverified links against selection, drag & copy |
 | **Design & Wallpapers** | Dark obsidian `#09090B` + crimson neon glow blobs; blurry `720px` wallpaper with `backdrop-blur-[2px]` scrim | Added Light mode, auto-categorization, and monthly background sweep (`43,200` min) | Warm Graphite & Ivory editorial palette, ease-out `[0.22, 1, 0.36, 1]` animations, and **1920px HD** unblurred wallpapers |
@@ -159,8 +159,8 @@ Input URL (normalized, public HTTP/HTTPS, no credentials)
 | `https://web.archive.org/cdx/search/cdx` & `/web/*id_/*` | Historical HTML & archived `301`/`302` captures | Credentials, query params & fragments stripped; 15s timeout |
 | `https://archive.org/wayback/available` | Fallback archive snapshot lookup | Clean target URL only |
 | `https://hn.algolia.com/api/v1/search` | Official Hacker News public discussion mentions | Stripped domain / brand query only; 24h TTL cache |
-| `https://api.duckduckgo.com/` | Official DuckDuckGo Instant Answer JSON API | Brand/domain query (`t=LinkResurrector`, `no_redirect=1`) |
-| `https://api.github.com/search/repositories` | Official GitHub repository search for moved projects | Public brand/domain query (`User-Agent: LinkResurrector/1.2.1`) |
+| `https://api.duckduckgo.com/` | Official DuckDuckGo Instant Answer JSON API | Brand/domain query (`t=LinkRacadabra`, `no_redirect=1`) |
+| `https://api.github.com/search/repositories` | Official GitHub repository search for moved projects | Public brand/domain query (`User-Agent: LinkRacadabra/1.2.1`) |
 | `https://en.wikipedia.org/w/api.php` | Official MediaWiki search & intro summary API | Brand query only (`origin=*`) |
 | `https://crt.sh/` | Public TLS Certificate Transparency domain records | Registrable domain only (skipped for non-public/local TLDs) |
 | `https://www.google.com/s2/favicons` | Website icon thumbnails in Popup/Dashboard UI | Strictly validated public non-IP domain names only (`SiteIcon.jsx`) |
@@ -172,8 +172,8 @@ Input URL (normalized, public HTTP/HTTPS, no credentials)
 - **`IndexedDB` (`lr_appearance_media`):** Stores uploaded full-resolution image and live video wallpaper blobs locally in the extension origin.
 - **`alarms` (`chrome.alarms`):** Runs automatic vault health sweeps **monthly (`43,200` minutes)** to avoid aggressive polling or IP rate-limits.
 - **`activeTab` (`chrome.tabs.query`):** Pre-fills the active tab's URL and cleaned title into the Popup save form when clicked (only when opening the Popup).
-- **`webRequest` + `host_permissions` (`http://*/*`, `https://*/*`):** Non-blocking `onHeadersReceived` observer filtered strictly to LinkResurrector's own extension-initiated requests so `redirect: 'manual'` resolves cross-domain `30x` headers hop-by-hop with SSRF protection. Never modifies third-party tabs or injects content scripts.
-- **`nativeMessaging`:** Optional communication channel with `com.linkresurrector.native` for OS-level Node DNS inspection.
+- **`webRequest` + `host_permissions` (`http://*/*`, `https://*/*`):** Non-blocking `onHeadersReceived` observer filtered strictly to LinkRacadabra's own extension-initiated requests so `redirect: 'manual'` resolves cross-domain `30x` headers hop-by-hop with SSRF protection. Never modifies third-party tabs or injects content scripts.
+- **`nativeMessaging`:** Optional communication channel with `com.linkracadabra.native` for OS-level Node DNS inspection.
 
 ### Frontend, Build & Tooling Stack
 
@@ -205,14 +205,14 @@ Implemented deterministically in [`server/src/core/confidence.js`](server/src/co
 
 ## 6. Security Architecture & Verification Tests
 
-LinkResurrector is tested using automated security verification suites covering every storage, network, and UI trust boundary:
+LinkRacadabra is tested using automated security verification suites covering every storage, network, and UI trust boundary:
 
 1. **Leave-Extension Warning & Whitelist Spoofing Defences (`linkService.js`, `LeaveWarningModal.jsx`):**
    - `normalizeWhitelistUrl()` rejects non-HTTP(S) schemes (`javascript:`, `data:`, `file:`, `chrome:`), embedded URL credentials (`https://trusted.com@evil.test/`), ASCII control/CRLF characters, and URLs over 2048 chars; normalizes WHATWG punycode (preventing IDN Cyrillic homographs from matching ASCII entries) and strips `#hash` fragments.
    - `isWhitelistedDestination()` performs exact canonical matching — blocking HTTP protocol downgrades, subdomain spoofing (`sub.example.com` or `example.com.evil.com`), and path traversal mismatches.
    - Settings and link patches strip `__proto__`, `constructor`, and `prototype` keys cleanly, and `deleteLink()` / dead sweep transitions automatically prune stale or dead entries from `leaveWhitelist`.
    - External opens re-validate `safeHref()` / `normalizeWhitelistUrl()` on confirm and open tabs with `'noopener,noreferrer'`.
-2. **Dead-Link & Unverified URL Locking (`LinkTable.jsx`, `PopupApp.jsx`, `ResurrectorView.jsx`):**
+2. **Dead-Link & Unverified URL Locking (`LinkTable.jsx`, `PopupApp.jsx`, `RacadabraView.jsx`):**
    - All dead links, `isLastKnownUrl` entries, and unverified successor candidates render with zero `<a href>` or `target="_blank"` tags, `select-none`, `draggable={false}`, and prevented `onCopy`, `onCut`, `onContextMenu`, and `onDragStart` handlers.
 3. **SSRF, DNS Rebinding & Host Guard (`server/src/security/ssrf.js`, `src/services/browserEngine.js`, `server/src/api/routes.js`):**
    - Refuses `localhost`, `0.0.0.0`, `127.0.0.0/8`, `::1`, `::ffff:7f00:1`, RFC1918 (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), CGNAT (`100.64.0.0/10`), link-local / cloud metadata (`169.254.0.0/16`, `169.254.169.254`, `metadata.google.internal`, trailing-dot FQDNs, `.localdomain`, `.arpa`) pre-fetch and on every redirect hop.
@@ -239,7 +239,7 @@ Failing:               0
 - **Extension, UI Invariants & Security Suite (`npm test` — 21/21 passing):**
   - `test/frontend-backend.test.js`: Native helper lifecycle, HTTP `403` vs `404` status mapping, unverified suggestion isolation, `safeHref` XSS defense, interrupted-check crash recovery.
   - `test/v101-features-and-pentest.test.js`: Auto-categorization, magic-byte upload security tests (SVG XSS rejection), CRX3 `Cr24` v3 signature/ID pinning, built-in engine MV3 hop-by-hop `30x` tracing & private-IP redirect blocking.
-  - `test/v120-security-and-features.test.js`: Whitelist spoof/downgrade/homograph/credential rejection, prototype-pollution immunity, automatic whitelist pruning on delete, dead-link locking invariants, Resurrector simplification, HD unblurred wallpaper checks, `webRequest` initiator isolation, public-hostname favicon checks, and `1.2.1` version parity.
+  - `test/v120-security-and-features.test.js`: Whitelist spoof/downgrade/homograph/credential rejection, prototype-pollution immunity, automatic whitelist pruning on delete, dead-link locking invariants, Racadabra simplification, HD unblurred wallpaper checks, `webRequest` initiator isolation, public-hostname favicon checks, and `1.2.1` version parity.
   - `test/v121-features-and-security.test.js`: Dynamic wallpaper dimming contrast, predefined themes, search caching/deduplication, manifest CSP & API security headers, nested prototype-pollution guard, trailing-dot & DNS/connected-IP SSRF blocking, and linear-time HTML parsing.
 - **Engine, Orchestrator & Daemon Security Suite (`npm run test:engine` — 127/127 passing):**
   - Covers `server/test/*.test.js` (`api`, `confidence`, `evidence`, `health`, `intake`, `jobStore`, `mentions`, `nativeHost`, `nativeProtocol`, `orchestrator`, `search`, `security`, `v101-security-and-redirect-guard`, `verification`, `wayback`).
@@ -248,8 +248,8 @@ Failing:               0
 
 ## 8. Installation & Building from Source
 
-- **From `LinkResurrector-v1.2.1.zip` (Fastest):**
-  1. Download and extract [`LinkResurrector-v1.2.1.zip`](LinkResurrector-v1.2.1.zip) into a folder containing `manifest.json`.
+- **From `LinkRacadabra-v1.2.1.zip` (Fastest):**
+  1. Download and extract [`LinkRacadabra-v1.2.1.zip`](LinkRacadabra-v1.2.1.zip) into a folder containing `manifest.json`.
   2. Open `chrome://extensions` (or `brave://extensions`), turn on **Developer mode**, click **Load unpacked**, and select the extracted folder.
 - **Build & Test from Source:**
   ```bash
@@ -257,7 +257,7 @@ Failing:               0
   npm test && npm run test:engine
   npm run package
   ```
-  Then click **Load unpacked** in `chrome://extensions` and select `LinkResurrector/dist`.
+  Then click **Load unpacked** in `chrome://extensions` and select `LinkRacadabra/dist`.
 - **Optional Local Native Daemon (for OS-level Node DNS inspection):**
   Run `npm run setup` (or `server/install.sh` / `server/install.bat`).
 
@@ -266,12 +266,12 @@ Failing:               0
 ## 9. Repository Structure
 
 ```text
-LinkResurrector/
+LinkRacadabra/
 ├── public/                        # MV3 manifest (v1.2.1, pinned key, strict CSP) & icons
 ├── src/
 │   ├── background.js              # Scoped MV3 webRequest 30x capture & monthly alarm
 │   ├── components/                # LeaveWarningModal, Logo, Icon, SiteIcon, StatusBadge, etc.
-│   ├── dashboard/                 # DashboardApp, Sidebar, LinksView, LinkTable, ResurrectorView, SettingsView, AboutView
+│   ├── dashboard/                 # DashboardApp, Sidebar, LinksView, LinkTable, RacadabraView, SettingsView, AboutView
 │   ├── popup/                     # PopupApp (quick monitor, vault list, leave guard)
 │   ├── services/                  # backend.js, browserEngine.js, linkService.js, appearanceService.js, categorizer.js
 │   ├── lib/                       # Pure URL & time formatting utilities (safeHref, domainOf)
@@ -294,13 +294,13 @@ LinkResurrector/
 
 ## 10. Privacy, Limitations & Disclaimer
 
-- **Zero Telemetry & Local Vault:** Links, trusted whitelist settings, and wallpapers remain solely inside your browser profile (`chrome.storage.local` + `IndexedDB`). LinkResurrector has no remote analytics server or developer backend.
-- **Respects Bot Protections & Paywalls:** HTTP `401`, `403`, and `429` responses are treated cleanly as `restricted`; LinkResurrector never attempts to solve CAPTCHAs or bypass logins/paywalls.
+- **Zero Telemetry & Local Vault:** Links, trusted whitelist settings, and wallpapers remain solely inside your browser profile (`chrome.storage.local` + `IndexedDB`). LinkRacadabra has no remote analytics server or developer backend.
+- **Respects Bot Protections & Paywalls:** HTTP `401`, `403`, and `429` responses are treated cleanly as `restricted`; LinkRacadabra never attempts to solve CAPTCHAs or bypass logins/paywalls.
 - **Heuristic Matching Disclaimer:** A verified migration (`>= 80/100`) reflects automated HTTP, archive, and public-API correlation signals, while unverified, last-known, and dead links stay locked in UI. Always review external destination URLs shown in the Leave Warning prompt before continuing.
 - **License:** Distributed under the [MIT License](LICENSE). Users and operators are responsible for complying with applicable laws and third-party website rate limits/Terms of Service.
 
 ---
 
 <div align="center">
-  <b>LinkResurrector v1.3.0</b> • Built by Swastik Mazumdar • MIT Licensed
+  <b>LinkRacadabra v1.3.0</b> • Built by Swastik Mazumdar • MIT Licensed
 </div>

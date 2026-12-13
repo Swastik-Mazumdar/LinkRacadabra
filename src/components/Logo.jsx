@@ -31,7 +31,7 @@ export default function Logo({ size = 'md', showWordmark = true, glow = false })
           viewBox="0 0 256 256"
           fill="none"
           role="img"
-          aria-label="LinkResurrector logo"
+          aria-label="LinkRacadabra logo"
         >
           <rect x="12" y="12" width="232" height="232" rx="56" fill="#0C0E12" />
           <rect
@@ -63,7 +63,7 @@ export default function Logo({ size = 'md', showWordmark = true, glow = false })
 
       {showWordmark && (
         <span className={`tracking-tight leading-none ${s.text}`}>
-          <span className="font-semibold text-white">LinkResurrector</span>
+          <span className="font-semibold text-white">LinkRacadabra</span>
         </span>
       )}
     </div>

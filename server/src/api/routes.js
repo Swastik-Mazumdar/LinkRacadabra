@@ -66,14 +66,14 @@ export function createApiServer(deps) {
         return sendError(
           response,
           new LrError(ERROR_CODES.SECURITY_BLOCKED, 'Missing or invalid bearer token.', { status: 401 }),
-          { 'www-authenticate': 'Bearer realm="LinkResurrector"' }
+          { 'www-authenticate': 'Bearer realm="LinkRacadabra"' }
         );
       }
 
       if (request.method === 'GET' && path === '/api/health') {
         return sendJson(response, 200, {
           ok: true,
-          service: 'linkresurrector-engine',
+          service: 'linkracadabra-engine',
           runtime: 'daemon',
           version: '1.3.0',
           uptimeSeconds: Math.round(process.uptime()),

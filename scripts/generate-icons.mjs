@@ -1,5 +1,5 @@
 /**
- * Generates LinkResurrector v1.3.0 extension icons (icon16.png, icon48.png, icon128.png)
+ * Generates LinkRacadabra v1.3.0 extension icons (icon16.png, icon48.png, icon128.png)
  * from public/icons/logo-mark.svg using the installed SVG renderer when available,
  * with a pure-Node supersampled geometric fallback matching the split-bracket + bridge mark.
  */

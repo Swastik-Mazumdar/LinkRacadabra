@@ -1,4 +1,4 @@
-# LinkResurrector architecture
+# LinkRacadabra architecture
 
 ## Application
 
@@ -7,7 +7,7 @@
 - `src/dashboard/` presents the vault, categories, save dates, evidence, migration chain, and recovery status.
 - `src/services/linkService.js` is the vault/storage boundary. Link records persist in `chrome.storage.local`; browser profiles do not sync to one another.
 - `src/background.js` schedules bounded sequential checks every 30 minutes while monitoring is enabled.
-- `src/services/backend.js` communicates with `com.linkresurrector.native` over Chrome Native Messaging. The extension does not call an HTTP backend.
+- `src/services/backend.js` communicates with `com.linkracadabra.native` over Chrome Native Messaging. The extension does not call an HTTP backend.
 
 ## On-device recovery helper
 

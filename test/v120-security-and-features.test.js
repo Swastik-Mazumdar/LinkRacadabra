@@ -111,7 +111,7 @@ test('SECURITY [WHITELIST-02]: deleting a saved link prunes its orphaned whiteli
   }
 });
 
-test('SECURITY [UI-INVARIANTS]: dead links locked, leave-warning modal active, Resurrector simplified, HD wallpaper unblurred, version 1.3.0', () => {
+test('SECURITY [UI-INVARIANTS]: dead links locked, leave-warning modal active, Racadabra simplified, HD wallpaper unblurred, version 1.3.0', () => {
   const read = (rel) => fs.readFileSync(path.resolve(rel), 'utf8');
 
   const manifest = JSON.parse(read('public/manifest.json'));
@@ -123,7 +123,7 @@ test('SECURITY [UI-INVARIANTS]: dead links locked, leave-warning modal active, R
   const dashboard = read('src/dashboard/DashboardApp.jsx');
   const popup = read('src/popup/PopupApp.jsx');
   const linkTable = read('src/dashboard/LinkTable.jsx');
-  const resurrector = read('src/dashboard/ResurrectorView.jsx');
+  const racadabra = read('src/dashboard/RacadabraView.jsx');
   const modal = read('src/components/LeaveWarningModal.jsx');
   const settingsView = read('src/dashboard/SettingsView.jsx');
   const bg = read('src/background.js');
@@ -133,13 +133,13 @@ test('SECURITY [UI-INVARIANTS]: dead links locked, leave-warning modal active, R
   // 1. Leave confirmation message verbatim & no unguarded target="_blank" links in UI
   assert.ok(modal.includes('You are about to leave the extension and go to a website'));
   assert.ok(modal.includes("safeHref(targetUrl)"));
-  for (const src of [linkTable, resurrector, popup]) {
+  for (const src of [linkTable, racadabra, popup]) {
     assert.equal(src.includes('target="_blank"'), false, 'All external clicks must flow through LeaveWarningModal guard');
   }
   assert.ok(settingsView.includes('Trusted Whitelist'));
 
   // 2. Dead, last-known, and unverified URLs must be locked (non-selectable, non-copyable)
-  for (const src of [linkTable, resurrector, popup]) {
+  for (const src of [linkTable, racadabra, popup]) {
     assert.ok(src.includes('select-none'));
     assert.ok(src.includes('onCopy:'));
     assert.ok(src.includes('onContextMenu:'));
@@ -147,11 +147,11 @@ test('SECURITY [UI-INVARIANTS]: dead links locked, leave-warning modal active, R
     assert.equal(src.includes('select-text'), false, 'Locked dead/last-known links must never enable select-text');
   }
 
-  // 3. ResurrectorView shows only the result card below stepper (no chain, wayback fallback, or candidate list)
-  assert.equal(resurrector.includes('Migration chain'), false);
-  assert.equal(resurrector.includes('Historical Wayback fallback'), false);
-  assert.equal(resurrector.includes('Candidate verification'), false);
-  assert.equal(resurrector.includes('Warnings and uncertainty'), false);
+  // 3. RacadabraView shows only the result card below stepper (no chain, wayback fallback, or candidate list)
+  assert.equal(racadabra.includes('Migration chain'), false);
+  assert.equal(racadabra.includes('Historical Wayback fallback'), false);
+  assert.equal(racadabra.includes('Candidate verification'), false);
+  assert.equal(racadabra.includes('Warnings and uncertainty'), false);
 
   // 4. HD wallpaper clarity without blur filter over wallpaper layer
   assert.ok(appearance.includes('MAX_WIDTH = 1920'));

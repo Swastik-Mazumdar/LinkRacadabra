@@ -1,8 +1,8 @@
 /**
- * Client for LinkResurrector's recovery engine.
+ * Client for LinkRacadabra's recovery engine.
  *
  * Seamless 3-tier execution order (zero terminal installation required!):
- *   1. Chrome Native Messaging (`com.linkresurrector.native`) when installed
+ *   1. Chrome Native Messaging (`com.linkracadabra.native`) when installed
  *   2. Auto-started local daemon (`http://127.0.0.1:8787`) when running
  *   3. Built-in Standalone Extension Engine (`browserEngine.js`) running natively
  *      inside Chrome MV3 — works out-of-the-box with just the packed extension!
@@ -10,7 +10,7 @@
 
 import { getBrowserEngine } from './browserEngine.js';
 
-export const NATIVE_HOST_NAME = 'com.linkresurrector.native';
+export const NATIVE_HOST_NAME = 'com.linkracadabra.native';
 export const DAEMON_BASE_URL = 'http://127.0.0.1:8787';
 const ENGINE_VERSION = '1.3.0';
 const REQUEST_TIMEOUT_MS = 180_000;
@@ -134,7 +134,7 @@ export async function verifyUrl(url) {
   }
 }
 
-const RECOVERY_LOCK_NAME = 'linkresurrector-recovery';
+const RECOVERY_LOCK_NAME = 'linkracadabra-recovery';
 
 let inProcessQueue = Promise.resolve();
 
@@ -354,7 +354,7 @@ async function daemonRecover(url, { onProgress, titleHint }) {
 
 function requestNative(type, payload = {}, onProgress = () => {}) {
   if (typeof chrome === 'undefined' || typeof chrome.runtime?.connectNative !== 'function') {
-    const error = new Error('Open LinkResurrector in Chrome or Brave to use its native recovery helper.');
+    const error = new Error('Open LinkRacadabra in Chrome or Brave to use its native recovery helper.');
     error.code = 'NATIVE_HELPER_UNAVAILABLE';
     return Promise.reject(error);
   }
@@ -364,7 +364,7 @@ function requestNative(type, payload = {}, onProgress = () => {}) {
     try {
       port = chrome.runtime.connectNative(NATIVE_HOST_NAME);
     } catch (cause) {
-      const error = new Error('The LinkResurrector native helper is not installed or is not allowed for this extension.');
+      const error = new Error('The LinkRacadabra native helper is not installed or is not allowed for this extension.');
       error.code = 'NATIVE_HELPER_UNAVAILABLE';
       error.cause = cause;
       reject(error);

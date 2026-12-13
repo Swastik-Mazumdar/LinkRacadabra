@@ -41,7 +41,7 @@ function getOverallProgress(phase) {
   return PHASE_PROGRESS[phase] ?? 18;
 }
 
-export default function ResurrectorView({ onSaved, onOpenExternal }) {
+export default function RacadabraView({ onSaved, onOpenExternal }) {
   const [url, setUrl] = useState('');
   const [category, setCategory] = useState('Auto');
   const [phase, setPhase] = useState(null);

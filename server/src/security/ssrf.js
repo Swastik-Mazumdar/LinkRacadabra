@@ -26,7 +26,7 @@ import { isIpLiteralHost, parseAndValidateUrl } from '../util/url.js';
 const USER_AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const ARCHIVE_USER_AGENT =
-  'Mozilla/5.0 (compatible; LinkResurrector/1.0; +https://github.com/Swastik-Mazumdar/LinkResurrector)';
+  'Mozilla/5.0 (compatible; LinkRacadabra/1.0; +https://github.com/Swastik-Mazumdar/LinkRacadabra)';
 
 export function createSafeFetch(overrides = {}) {
   // Testability: the DNS module is injectable so the security suite can

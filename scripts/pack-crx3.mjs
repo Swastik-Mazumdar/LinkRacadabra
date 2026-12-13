@@ -15,8 +15,8 @@ import { fileURLToPath } from 'node:url';
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.resolve(process.argv[2] || path.join(rootDir, 'dist'));
 const keyPemPath = path.resolve(process.argv[3] || path.join(rootDir, 'key.pem'));
-const outCrxPath = path.resolve(process.argv[4] || path.join(rootDir, 'LinkResurrector-v1.0.1.crx'));
-const latestAliasPath = path.join(rootDir, 'LinkResurrector.crx');
+const outCrxPath = path.resolve(process.argv[4] || path.join(rootDir, 'LinkRacadabra-v1.0.1.crx'));
+const latestAliasPath = path.join(rootDir, 'LinkRacadabra.crx');
 
 function encodeVarint(n) {
   const bytes = [];

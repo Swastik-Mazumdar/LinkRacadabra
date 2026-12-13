@@ -250,7 +250,7 @@ export default function PopupApp() {
             <Logo size="sm" showWordmark={false} />
             <div className="leading-none">
               <div className="text-[13px] font-semibold tracking-[-0.015em] text-white">
-                LinkResurrector
+                LinkRacadabra
               </div>
               <div className="mt-0.5 font-mono text-[10px] tabular-nums text-zinc-500">
                 v1.3.0

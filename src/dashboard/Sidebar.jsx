@@ -8,7 +8,7 @@ export const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: 'grid', group: 'Vault', shortcut: '1' },
   { id: 'links', label: 'Saved Links', icon: 'link', group: 'Vault', shortcut: '2' },
   { id: 'dead', label: 'Dead · 404s', icon: 'lock', group: 'Vault', shortcut: '3' },
-  { id: 'resurrector', label: 'Resurrector', icon: 'activity', group: 'Tools', shortcut: '4' },
+  { id: 'racadabra', label: 'Racadabra', icon: 'activity', group: 'Tools', shortcut: '4' },
   { id: 'settings', label: 'Settings', icon: 'settings', group: 'Tools', shortcut: '5' },
   { id: 'about', label: 'About', icon: 'info', group: 'Tools', shortcut: '6' },
 ];
@@ -61,7 +61,7 @@ export default function Sidebar({
                 <Logo size="sm" showWordmark={false} />
                 <div className="min-w-0 leading-none">
                   <div className="truncate text-[14px] font-semibold tracking-[-0.015em] text-white">
-                    LinkResurrector
+                    LinkRacadabra
                   </div>
                   <div className="mt-1 font-mono text-[10px] tracking-[0.04em] text-zinc-500">
                     v1.3.0

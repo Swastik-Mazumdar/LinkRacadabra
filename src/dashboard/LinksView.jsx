@@ -113,7 +113,7 @@ export default function LinksView({
   onOpenExternal,
   onNavigate,
   emptyTitle = 'No links saved',
-  emptyBody = 'Use the popup or Resurrector to add links to your vault.',
+  emptyBody = 'Use the popup or Racadabra to add links to your vault.',
 }) {
   const [query, setQuery] = useState('');
   const [statusSlice, setStatusSlice] = useState('all');
@@ -231,7 +231,7 @@ export default function LinksView({
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    onNavigate('resurrector');
+                    onNavigate('racadabra');
                   }}
                   className="lr-glass-subtle rounded-full px-2.5 py-1 text-[11px] font-medium text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
                 >
@@ -389,7 +389,7 @@ export default function LinksView({
           {onNavigate && !query && statusSlice === 'all' && filter !== 'dead' && (
             <button
               type="button"
-              onClick={() => onNavigate('resurrector')}
+              onClick={() => onNavigate('racadabra')}
               className="mt-4 rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-white transition-all duration-150 hover:bg-accent-deep active:scale-[0.97]"
             >
               Investigate a URL

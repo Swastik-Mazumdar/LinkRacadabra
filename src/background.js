@@ -78,7 +78,7 @@ function consumeRedirect(rawUrl) {
 
 globalThis.__lrConsumeRedirect = consumeRedirect;
 
-// Observational MV3 webRequest listener scoped strictly to LinkResurrector's own
+// Observational MV3 webRequest listener scoped strictly to LinkRacadabra's own
 // requests so chrome.fetch(..., { redirect: 'manual' }) can resolve 30x Location
 // headers hop-by-hop with SSRF validation instead of opaque status 0.
 if (typeof chrome !== 'undefined' && chrome.webRequest?.onHeadersReceived) {

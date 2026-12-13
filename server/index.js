@@ -19,12 +19,12 @@ function writeDaemonTokenFile(token) {
   const home = homedir();
   const base =
     process.platform === 'darwin'
-      ? join(home, 'Library', 'Application Support', 'LinkResurrector')
+      ? join(home, 'Library', 'Application Support', 'LinkRacadabra')
       : process.platform === 'win32'
-        ? join(process.env.LOCALAPPDATA || home, 'LinkResurrector')
+        ? join(process.env.LOCALAPPDATA || home, 'LinkRacadabra')
         : process.env.XDG_RUNTIME_DIR
-          ? join(process.env.XDG_RUNTIME_DIR, 'linkresurrector')
-          : join(home, '.local', 'share', 'linkresurrector');
+          ? join(process.env.XDG_RUNTIME_DIR, 'linkracadabra')
+          : join(home, '.local', 'share', 'linkracadabra');
   mkdirSync(base, { recursive: true, mode: 0o700 });
   const tokenPath = join(base, 'daemon-session.token');
   writeFileSync(tokenPath, token, { mode: 0o600 });
@@ -54,7 +54,7 @@ const server = createApiServer({
 });
 
 server.listen(config.port, bindHost, () => {
-  logger.info('LinkResurrector development API listening', {
+  logger.info('LinkRacadabra development API listening', {
     host: bindHost,
     port: config.port,
     tokenPreview: `${authToken.slice(0, 4)}...${authToken.slice(-4)}`,
