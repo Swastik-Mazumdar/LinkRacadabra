@@ -127,7 +127,7 @@ export default function RacadabraView({ onSaved, onOpenExternal }) {
             className="flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-accent px-5 py-2 text-xs font-medium text-white transition-all duration-150 hover:bg-accent-deep active:scale-[0.97] disabled:cursor-wait disabled:opacity-60"
           >
             <Icon name={working ? 'refresh' : 'activity'} className={`h-3.5 w-3.5 ${working ? 'animate-spin' : ''}`} />
-            {working ? 'Investigating…' : 'Resurrect URL'}
+            {working ? 'Investigating…' : 'Investigate'}
           </button>
         </div>
       </GlassSurface>
